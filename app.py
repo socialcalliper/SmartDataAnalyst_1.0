@@ -9,11 +9,12 @@ st.title("🤖 Smart Data Analyst (Level 1)")
 st.markdown("Upload your CSV and ask questions in plain English!")
 
 # --- CORE LOGIC ---
-def get_answer(df, query):
+# MODIFIED: Added 'api_key' as a parameter to the function
+def get_answer(df, query, api_key):
     """Generates an answer to a query using the pandas dataframe agent."""
     try:
-        # Initialize the LLM. We are using gpt-3.5-turbo for cost-effectiveness.
-        llm = ChatOpenAI(model_name='gpt-3.5-turbo', temperature=0)
+        # MODIFIED: Passed the api_key to the ChatOpenAI client
+        llm = ChatOpenAI(model_name='gpt-3.5-turbo', temperature=0, api_key=api_key)
 
         # Create the pandas dataframe agent.
         # `allow_dangerous_code=True` is required for the agent to execute code.
@@ -51,7 +52,8 @@ if api_key:
             if st.button("Get Answer"):
                 if query:
                     with st.spinner("Analyzing your data and generating an answer..."):
-                        answer = get_answer(df, query)
+                        # MODIFIED: Passed the api_key when calling the function
+                        answer = get_answer(df, query, api_key)
                         st.write("### Answer")
                         st.markdown(answer)
                 else:
